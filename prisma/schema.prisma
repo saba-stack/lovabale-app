@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Article {
+  id       Int    @id @default(autoincrement())
+  site     String
+  title    String
+  category String
+  views    Int
+  ctr      Float
+  revenue  Float
+  score    Float
+
+  @@index([site])
+  @@index([score])
+  @@map("articles")
+}
